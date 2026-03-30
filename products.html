@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="تشكيلة المنتجات - مصنع الشلوي للذهب والمجوهرات">
+  <title>المنتجات | مصنع الشلوي للذهب</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .filter-bar { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:2rem; }
+    .filter-btn { background:var(--white); border:1.5px solid rgba(0,0,0,0.1); color:var(--text-secondary); font-size:0.85rem; padding:0.5rem 1.1rem; border-radius:20px; cursor:pointer; transition:all 0.2s; font-family:'Tajawal',sans-serif; }
+    .filter-btn:hover, .filter-btn.active { background:var(--gold-primary); border-color:var(--gold-primary); color:var(--black-rich); font-weight:700; }
+    .sort-select { background:var(--white); border:1.5px solid rgba(0,0,0,0.1); color:var(--text-primary); font-size:0.85rem; padding:0.5rem 1rem; border-radius:8px; cursor:pointer; font-family:'Tajawal',sans-serif; margin-right:auto; }
+    .product-count { color:var(--text-secondary); font-size:0.85rem; display:flex; align-items:center; }
+    .add-to-cart { width:100%; background:var(--black-rich); color:var(--white); border:none; padding:0.65rem; border-radius:8px; font-family:'Tajawal',sans-serif; font-size:0.85rem; font-weight:600; cursor:pointer; transition:all 0.2s; margin-top:0.75rem; }
+    .add-to-cart:hover { background:var(--gold-dark); }
+  </style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">💎</div>
+      <div class="logo-text"><div class="brand">مصنع الشلوي</div><div class="sub">للذهب والمجوهرات</div></div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="products.html" class="active">المنتجات</a>
+      <a href="custom-design.html" class="nav-special">✦ تصاميم خاصة</a>
+      <a href="about.html">عن المصنع</a>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="dashboard.html">لوحة التحكم</a>
+    </nav>
+    <div class="header-actions">
+      <a href="https://wa.me/966500000000" class="btn-whatsapp-header" target="_blank"><span>📱</span> واتساب</a>
+      <button class="menu-toggle" onclick="document.querySelector('.mobile-nav').classList.add('open')">☰</button>
+    </div>
+  </div>
+</header>
+<div class="mobile-nav">
+  <button class="mobile-close" onclick="document.querySelector('.mobile-nav').classList.remove('open')">✕</button>
+  <a href="index.html">🏠 الرئيسية</a>
+  <a href="products.html">💍 المنتجات</a>
+  <a href="custom-design.html">✦ تصاميم خاصة</a>
+  <a href="about.html">ℹ️ عن المصنع</a>
+  <a href="contact.html">📞 تواصل معنا</a>
+  <a href="dashboard.html">⚙️ لوحة التحكم</a>
+</div>
+<div class="gold-ticker-bar" style="margin-top:72px">
+  <div class="ticker-inner">
+    <span class="ticker-sep">◆</span>
+    <div class="ticker-item"><span class="ticker-karat">عيار 24</span><span class="ticker-price-val" data-karat-price="24">---</span></div>
+    <span class="ticker-sep">|</span>
+    <div class="ticker-item"><span class="ticker-karat">عيار 21</span><span class="ticker-price-val" data-karat-price="21">---</span></div>
+    <span class="ticker-sep">|</span>
+    <div class="ticker-item"><span class="ticker-karat">عيار 18</span><span class="ticker-price-val" data-karat-price="18">---</span></div>
+    <span class="ticker-sep">◆</span>
+    <div class="ticker-item"><span class="ticker-karat">عيار 24</span><span class="ticker-price-val" data-karat-price="24">---</span></div>
+    <span class="ticker-sep">|</span>
+    <div class="ticker-item"><span class="ticker-karat">عيار 21</span><span class="ticker-price-val" data-karat-price="21">---</span></div>
+    <span class="ticker-sep">|</span>
+    <div class="ticker-item"><span class="ticker-karat">عيار 18</span><span class="ticker-price-val" data-karat-price="18">---</span></div>
+  </div>
+</div>
+<div class="page-hero">
+  <h1 class="page-hero-title">تشكيلة <span>المنتجات</span></h1>
+  <p class="page-hero-sub">أكثر من 450 قطعة ذهبية فاخرة من مختلف العيارات والتصاميم</p>
+</div>
+<section class="section section-light">
+  <div class="container">
+    <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1rem">
+      <div class="filter-bar" style="margin-bottom:0">
+        <button class="filter-btn active" onclick="filterProducts(this,'all')">الكل</button>
+        <button class="filter-btn" onclick="filterProducts(this,'rings')">💍 خواتم</button>
+        <button class="filter-btn" onclick="filterProducts(this,'bracelets')">📿 أساور</button>
+        <button class="filter-btn" onclick="filterProducts(this,'necklaces')">🔮 قلائد</button>
+        <button class="filter-btn" onclick="filterProducts(this,'sets')">✨ أطقم</button>
+        <button class="filter-btn" onclick="filterProducts(this,'earrings')">⭐ حلق</button>
+      </div>
+      <select class="sort-select"><option>ترتيب حسب: الأحدث</option><option>السعر: الأقل</option><option>السعر: الأعلى</option><option>الأكثر مبيعاً</option></select>
+      <span class="product-count">450 منتج</span>
+    </div>
+    <div class="products-grid" id="products-grid">
+      <div class="product-card" data-cat="rings"><div class="product-img">💍</div><div class="product-badge">الأكثر مبيعاً</div><div class="product-body"><div class="product-name">خاتم ملكي مزخرف</div><div class="product-karat"><span class="karat-21">عيار 21</span> · 4.5 ج</div><div class="product-price"><div><div class="price-main">1,120 ر.س</div></div><div class="price-sub">شامل الضريبة</div></div><button class="add-to-cart" onclick="inquireProduct('خاتم ملكي مزخرف')">📱 استفسار</button></div></div>
+      <div class="product-card" data-cat="bracelets"><div class="product-img">📿</div><div class="product-badge">جديد</div><div class="product-body"><div class="product-name">سوار بارجامنت منسوج</div><div class="product-karat"><span class="karat-18">عيار 18</span> · 8 ج</div><div class="product-price"><div><div class="price-main">1,780 ر.س</div></div><div class="price-sub">شامل الضريبة</div></div><button class="add-to-cart" onclick="inquireProduct('سوار بارجامنت')">📱 استفسار</button></div></div>
+      <div class="product-card" data-cat="sets"><div class="product-img">✨</div><div class="product-body"><div class="product-name">طقم عروس كلاسيك</div><div class="product-karat"><span class="karat-21">عيار 21</span> · 28 ج</div><div class="product-price"><div><div class="price-main">7,200 ر.س</div></div><div class="price-sub">شامل الضريبة</div></div><button class="add-to-cart" onclick="inquireProduct('طقم عروس كلاسيك')">📱 استفسار</button></div></div>
+      <div class="product-card" data-cat="necklaces"><div class="product-img">🔮</div><div class="product-body"><div class="product-name">قلادة دلايات مرصعة</div><div class="product-karat"><span class="karat-21">عيار 21</span> · 6 ج</div><div class="product-price"><div><div class="price-main">1,520 ر.س</div></div><div class="price-sub">شامل الضريبة</div></div><button class="add-to-cart" onclick="inquireProduct('قلادة دلايات')">📱 استفسار</button></div></div>
+      <div class="product-card" data-cat="earrings"><div class="product-img">⭐</div><div class="product-body"><div class="product-name">حلق دائري مجدول</div><div class="product-karat"><span class="karat-18">عيار 18</span> · 3.8 ج</div><div class="product-price"><div><div class="price-main">860 ر.س</div></div><div class="price-sub">شامل الضريبة</div></div><button class="add-to-cart" onclick="inquireProduct('حلق دائري مجدول')">📱 استفسار</button></div></div>
+      <div class="product-card" data-cat="rings"><div class="product-img">💍</div><div class="product-body"><div class="product-name">خاتم شبكة مرصع</div><div class="product-karat"><span class="karat-21">عيار 21</span> · 5.2 ج</div><div class="product-price"><div><div class="price-main">1,320 ر.س</div></div><div class="price-sub">شامل الضريبة</div></div><button class="add-to-cart" onclick="inquireProduct('خاتم شبكة')">📱 استفسار</button></div></div>
+      <div class="product-card" data-cat="bracelets"><div class="product-img">📿</div><div class="product-body"><div class="product-name">أسوارة بنغل كلاسيكية</div><div class="product-karat"><span class="karat-24">عيار 24</span> · 10 ج</div><div class="product-price"><div><div class="price-main">2,950 ر.س</div></div><div class="price-sub">شامل الضريبة</div></div><button class="add-to-cart" onclick="inquireProduct('أسوارة بنغل')">📱 استفسار</button></div></div>
+      <div class="product-card" data-cat="sets"><div class="product-img">✨</div><div class="product-badge" style="background:linear-gradient(135deg,var(--gold-primary),var(--gold-dark))">حصري</div><div class="product-body"><div class="product-name">طقم لؤلؤ ملكي</div><div class="product-karat"><span class="karat-21">عيار 21</span> · 22 ج</div><div class="product-price"><div><div class="price-main">5,800 ر.س</div></div><div class="price-sub">شامل الضريبة</div></div><button class="add-to-cart" onclick="inquireProduct('طقم لؤلؤ ملكي')">📱 استفسار</button></div></div>
+    </div>
+    <div style="text-align:center; margin-top:3rem">
+      <a href="custom-design.html" class="btn-primary">✦ لا تجد ما تبحث عنه؟ صمّم قطعتك الخاصة</a>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-grid">
+    <div><a href="index.html" class="logo" style="margin-bottom:1rem;display:inline-flex"><div class="logo-icon">💎</div><div class="logo-text"><div class="brand">مصنع الشلوي</div><div class="sub">للذهب والمجوهرات</div></div></a><p class="footer-desc">أكثر من 30 عاماً من الخبرة في صناعة الذهب.</p></div>
+    <div class="footer-col"><h4>روابط سريعة</h4><ul class="footer-links"><li><a href="index.html">الرئيسية</a></li><li><a href="products.html">المنتجات</a></li><li><a href="custom-design.html">تصاميم خاصة</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
+    <div class="footer-col"><h4>الفئات</h4><ul class="footer-links"><li><a href="?cat=rings">خواتم</a></li><li><a href="?cat=bracelets">أساور</a></li><li><a href="?cat=necklaces">قلائد</a></li><li><a href="?cat=sets">أطقم</a></li></ul></div>
+    <div class="footer-col"><h4>تواصل معنا</h4><div class="footer-contact-item"><span class="footer-contact-icon">📱</span><span class="footer-contact-text">0500000000</span></div><div class="footer-contact-item"><span class="footer-contact-icon">📧</span><span class="footer-contact-text">info@alshalawy.com</span></div></div>
+  </div>
+  <div class="footer-bottom"><div class="footer-copy">© 2024 مصنع الشلوي للذهب والمجوهرات</div><div class="footer-gold-price" id="footer-gold-price">عيار 21: جاري...</div></div>
+</footer>
+<div class="floating-whatsapp"><a href="https://wa.me/966500000000" class="floating-wa-btn" target="_blank"><span class="floating-wa-icon">📱</span> واتساب مباشر</a></div>
+<div class="toast" id="toast"><span>✅</span><span class="toast-msg"></span></div>
+<script src="js/main.js"></script>
+<script>
+function filterProducts(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+function inquireProduct(name) {
+  const msg = `مرحباً، أريد الاستفسار عن: ${name}`;
+  window.open(`https://wa.me/966500000000?text=${encodeURIComponent(msg)}`, '_blank');
+}
+</script>
+</body>
+</html>

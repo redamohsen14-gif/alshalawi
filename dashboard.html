@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم | مصنع الشلوي</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .dash-section { display: none; }
+    .dash-section.active { display: block; }
+    .action-btn {
+      background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold-light); font-size: 0.8rem; padding: 4px 10px;
+      border-radius: 6px; cursor: pointer; transition: all 0.2s;
+    }
+    .action-btn:hover { background: rgba(201,168,76,0.2); }
+    .action-btn.danger { border-color: rgba(239,68,68,0.3); color: #EF4444; background: rgba(239,68,68,0.08); }
+    .edit-modal { display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.8); align-items:center; justify-content:center; }
+    .edit-modal.open { display:flex; }
+    .modal-card { background: var(--black-card); border:1px solid rgba(201,168,76,0.2); border-radius:var(--radius-lg); padding:2rem; width:100%; max-width:480px; }
+    .modal-header { display:flex; justify-content:space-between; margin-bottom:1.5rem; }
+    .modal-title { color:var(--gold-light); font-weight:700; }
+    .modal-close { background:none; border:none; color:rgba(255,255,255,0.5); font-size:1.2rem; cursor:pointer; }
+    .dash-chart { background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.1); border-radius:var(--radius); padding:1.5rem; margin-bottom:1.5rem; }
+    .chart-bar-row { display:flex; align-items:center; gap:1rem; margin-bottom:0.75rem; }
+    .chart-bar-label { color:rgba(255,255,255,0.5); font-size:0.8rem; width:60px; text-align:left; }
+    .chart-bar-track { flex:1; background:rgba(255,255,255,0.07); border-radius:4px; height:12px; overflow:hidden; }
+    .chart-bar-fill { height:100%; border-radius:4px; background:linear-gradient(90deg, var(--gold-primary), var(--gold-light)); transition:width 1s ease; }
+    .chart-bar-val { color:var(--gold-light); font-size:0.8rem; font-weight:600; width:60px; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">💎</div>
+      <div class="logo-text"><div class="brand">مصنع الشلوي</div><div class="sub">للذهب والمجوهرات</div></div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="products.html">المنتجات</a>
+      <a href="custom-design.html" class="nav-special">✦ تصاميم خاصة</a>
+      <a href="about.html">عن المصنع</a>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="dashboard.html" class="active">لوحة التحكم</a>
+    </nav>
+    <div class="header-actions">
+      <a href="https://wa.me/966500000000" class="btn-whatsapp-header" target="_blank"><span>📱</span> واتساب</a>
+    </div>
+  </div>
+</header>
+
+<div class="dashboard-page" style="margin-top:72px">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">عام</div>
+      <a class="sidebar-link active" data-section="overview"><span class="sidebar-icon">📊</span> نظرة عامة</a>
+      <a class="sidebar-link" data-section="orders"><span class="sidebar-icon">📋</span> الطلبات</a>
+      <a class="sidebar-link" data-section="clients"><span class="sidebar-icon">👥</span> ملفات العملاء</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">التصاميم الخاصة</div>
+      <a class="sidebar-link" data-section="designs"><span class="sidebar-icon">🎨</span> التصاميم</a>
+      <a class="sidebar-link" data-section="templates"><span class="sidebar-icon">📐</span> النماذج</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">التسعير</div>
+      <a class="sidebar-link" data-section="pricing"><span class="sidebar-icon">💰</span> إعدادات التسعير</a>
+      <a class="sidebar-link" data-section="gold-prices"><span class="sidebar-icon">📈</span> أسعار الذهب</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">الإدارة</div>
+      <a class="sidebar-link" data-section="products-mgmt"><span class="sidebar-icon">💍</span> إدارة المنتجات</a>
+      <a class="sidebar-link" data-section="settings"><span class="sidebar-icon">⚙️</span> الإعدادات</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dashboard-main">
+
+    <!-- OVERVIEW -->
+    <div class="dash-section active" id="dash-overview">
+      <div class="dash-header">
+        <div class="dash-title">لوحة التحكم الرئيسية</div>
+        <div class="dash-sub">آخر تحديث: <span id="last-update">جاري التحميل...</span></div>
+      </div>
+
+      <div class="dash-stats">
+        <div class="stat-card"><div class="stat-card-icon">📋</div><div class="stat-card-val">24</div><div class="stat-card-lbl">طلب هذا الشهر</div></div>
+        <div class="stat-card"><div class="stat-card-icon">✦</div><div class="stat-card-val">8</div><div class="stat-card-lbl">تصاميم خاصة جارية</div></div>
+        <div class="stat-card"><div class="stat-card-icon">💰</div><div class="stat-card-val" data-karat-price="21">---</div><div class="stat-card-lbl">سعر الجرام عيار 21</div></div>
+        <div class="stat-card"><div class="stat-card-icon">👥</div><div class="stat-card-val">147</div><div class="stat-card-lbl">عميل مسجّل</div></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem">
+        <div class="dash-chart">
+          <div style="color:var(--gold-light); font-weight:700; margin-bottom:1rem">📊 المبيعات الأسبوعية</div>
+          <div class="chart-bar-row"><span class="chart-bar-label">السبت</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:80%"></div></div><span class="chart-bar-val">4,200 ر.س</span></div>
+          <div class="chart-bar-row"><span class="chart-bar-label">الأحد</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:60%"></div></div><span class="chart-bar-val">3,100 ر.س</span></div>
+          <div class="chart-bar-row"><span class="chart-bar-label">الاثنين</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:90%"></div></div><span class="chart-bar-val">4,800 ر.س</span></div>
+          <div class="chart-bar-row"><span class="chart-bar-label">الثلاثاء</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:45%"></div></div><span class="chart-bar-val">2,400 ر.س</span></div>
+          <div class="chart-bar-row"><span class="chart-bar-label">الأربعاء</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:70%"></div></div><span class="chart-bar-val">3,700 ر.س</span></div>
+          <div class="chart-bar-row"><span class="chart-bar-label">الخميس</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:100%"></div></div><span class="chart-bar-val">5,300 ر.س</span></div>
+        </div>
+        <div class="dash-chart">
+          <div style="color:var(--gold-light); font-weight:700; margin-bottom:1rem">🏷️ توزيع المنتجات</div>
+          <div class="chart-bar-row"><span class="chart-bar-label">خواتم</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:75%"></div></div><span class="chart-bar-val">35%</span></div>
+          <div class="chart-bar-row"><span class="chart-bar-label">أساور</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:55%"></div></div><span class="chart-bar-val">25%</span></div>
+          <div class="chart-bar-row"><span class="chart-bar-label">تصاميم</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:40%"></div></div><span class="chart-bar-val">20%</span></div>
+          <div class="chart-bar-row"><span class="chart-bar-label">أطقم</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:30%"></div></div><span class="chart-bar-val">15%</span></div>
+          <div class="chart-bar-row"><span class="chart-bar-label">أخرى</span><div class="chart-bar-track"><div class="chart-bar-fill" style="width:10%"></div></div><span class="chart-bar-val">5%</span></div>
+        </div>
+      </div>
+
+      <div class="dash-table-card">
+        <div class="dash-table-header">
+          <div class="dash-table-title">آخر الطلبات</div>
+          <button class="action-btn" onclick="activateSection('orders')">عرض الكل</button>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>العميل</th><th>نوع الطلب</th><th>الوزن</th><th>المبلغ</th><th>الحالة</th><th>إجراء</th></tr></thead>
+          <tbody>
+            <tr><td>#1024</td><td>نورة السالم</td><td>اسم ذهبي</td><td>4.2 ج</td><td>1,050 ر.س</td><td><span class="status-badge status-new">جديد</span></td><td><button class="action-btn">معالجة</button></td></tr>
+            <tr><td>#1023</td><td>محمد العتيبي</td><td>تصميم خاص</td><td>8.5 ج</td><td>2,200 ر.س</td><td><span class="status-badge status-progress">جارٍ</span></td><td><button class="action-btn">تفاصيل</button></td></tr>
+            <tr><td>#1022</td><td>سلمى الدوسري</td><td>حروف</td><td>3.1 ج</td><td>780 ر.س</td><td><span class="status-badge status-done">مكتمل</span></td><td><button class="action-btn">عرض</button></td></tr>
+            <tr><td>#1021</td><td>ريم الشمري</td><td>طقم عروس</td><td>32 ج</td><td>8,500 ر.س</td><td><span class="status-badge status-pending">معلّق</span></td><td><button class="action-btn">متابعة</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="dash-section" id="dash-orders">
+      <div class="dash-header"><div class="dash-title">إدارة الطلبات</div></div>
+      <div style="display:flex; gap:0.5rem; margin-bottom:1.5rem; flex-wrap:wrap">
+        <button class="action-btn" onclick="filterOrders('all')">الكل</button>
+        <button class="action-btn" onclick="filterOrders('new')">جديد</button>
+        <button class="action-btn" onclick="filterOrders('progress')">جارٍ</button>
+        <button class="action-btn" onclick="filterOrders('done')">مكتمل</button>
+        <button class="action-btn" onclick="filterOrders('pending')">معلّق</button>
+      </div>
+      <div class="dash-table-card">
+        <table>
+          <thead><tr><th>#</th><th>التاريخ</th><th>العميل</th><th>الهاتف</th><th>نوع الطلب</th><th>العيار</th><th>الوزن</th><th>المبلغ</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+          <tbody id="orders-tbody">
+            <tr><td>#1024</td><td>2024-01-15</td><td>نورة السالم</td><td>0501234567</td><td>اسم ذهبي</td><td><span class="karat-21">21</span></td><td>4.2 ج</td><td>1,050 ر.س</td><td><span class="status-badge status-new">جديد</span></td><td><button class="action-btn">تعديل</button> <button class="action-btn danger">حذف</button></td></tr>
+            <tr><td>#1023</td><td>2024-01-14</td><td>محمد العتيبي</td><td>0507654321</td><td>تصميم خاص</td><td><span class="karat-21">21</span></td><td>8.5 ج</td><td>2,200 ر.س</td><td><span class="status-badge status-progress">جارٍ</span></td><td><button class="action-btn">تعديل</button> <button class="action-btn danger">حذف</button></td></tr>
+            <tr><td>#1022</td><td>2024-01-13</td><td>سلمى الدوسري</td><td>0509876543</td><td>حروف</td><td><span class="karat-18">18</span></td><td>3.1 ج</td><td>780 ر.س</td><td><span class="status-badge status-done">مكتمل</span></td><td><button class="action-btn">تعديل</button> <button class="action-btn danger">حذف</button></td></tr>
+            <tr><td>#1021</td><td>2024-01-12</td><td>ريم الشمري</td><td>0502345678</td><td>طقم عروس</td><td><span class="karat-21">21</span></td><td>32 ج</td><td>8,500 ر.س</td><td><span class="status-badge status-pending">معلّق</span></td><td><button class="action-btn">تعديل</button> <button class="action-btn danger">حذف</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CLIENTS -->
+    <div class="dash-section" id="dash-clients">
+      <div class="dash-header"><div class="dash-title">ملفات العملاء</div></div>
+      <div class="dash-table-card">
+        <div class="dash-table-header">
+          <div class="dash-table-title">قاعدة العملاء (147 عميل)</div>
+          <button class="action-btn" onclick="showToast('جاري تصدير البيانات...')">تصدير Excel</button>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>الاسم</th><th>الهاتف</th><th>عدد الطلبات</th><th>إجمالي المشتريات</th><th>آخر طلب</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>نورة السالم</td><td>0501234567</td><td>3</td><td>3,280 ر.س</td><td>2024-01-15</td><td><button class="action-btn">ملف العميل</button></td></tr>
+            <tr><td>2</td><td>محمد العتيبي</td><td>0507654321</td><td>5</td><td>12,450 ر.س</td><td>2024-01-14</td><td><button class="action-btn">ملف العميل</button></td></tr>
+            <tr><td>3</td><td>سلمى الدوسري</td><td>0509876543</td><td>2</td><td>1,560 ر.س</td><td>2024-01-13</td><td><button class="action-btn">ملف العميل</button></td></tr>
+            <tr><td>4</td><td>ريم الشمري</td><td>0502345678</td><td>8</td><td>24,700 ر.س</td><td>2024-01-12</td><td><button class="action-btn">ملف العميل</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- DESIGNS -->
+    <div class="dash-section" id="dash-designs">
+      <div class="dash-header"><div class="dash-title">إدارة التصاميم الخاصة</div></div>
+      <div class="dash-table-card">
+        <div class="dash-table-header">
+          <div class="dash-table-title">طلبات التصاميم الخاصة</div>
+          <button class="action-btn">إضافة تصميم</button>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>العميل</th><th>نوع التصميم</th><th>الوصف</th><th>العيار</th><th>الوزن التقديري</th><th>السعر</th><th>الحالة</th></tr></thead>
+          <tbody>
+            <tr><td>#D101</td><td>نورة السالم</td><td>اسم ذهبي</td><td>اسم "نورة" خط أميري</td><td><span class="karat-21">21</span></td><td>4.2 ج</td><td>1,050 ر.س</td><td><span class="status-badge status-progress">جارٍ</span></td></tr>
+            <tr><td>#D100</td><td>أحمد الخالد</td><td>تصميم خاص</td><td>شعار الشركة بالذهب</td><td><span class="karat-24">24</span></td><td>12 ج</td><td>3,800 ر.س</td><td><span class="status-badge status-new">جديد</span></td></tr>
+            <tr><td>#D099</td><td>فاطمة الزهراني</td><td>حروف</td><td>حرف "F" مزخرف</td><td><span class="karat-18">18</span></td><td>3.5 ج</td><td>820 ر.س</td><td><span class="status-badge status-done">منجز</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TEMPLATES -->
+    <div class="dash-section" id="dash-templates">
+      <div class="dash-header"><div class="dash-title">إدارة النماذج</div></div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1rem">
+        <div class="stat-card" style="cursor:pointer; text-align:center">
+          <div style="font-family:'Amiri',serif; font-size:2.5rem; color:var(--gold-light); margin-bottom:0.5rem">محمد</div>
+          <div style="color:rgba(255,255,255,0.5); font-size:0.8rem">نموذج اسم عربي كلاسيك</div>
+          <button class="action-btn" style="margin-top:1rem">تعديل</button>
+        </div>
+        <div class="stat-card" style="cursor:pointer; text-align:center">
+          <div style="font-family:'Georgia',serif; font-size:2.5rem; color:var(--gold-light); margin-bottom:0.5rem">Sara</div>
+          <div style="color:rgba(255,255,255,0.5); font-size:0.8rem">نموذج اسم إنجليزي</div>
+          <button class="action-btn" style="margin-top:1rem">تعديل</button>
+        </div>
+        <div class="stat-card" style="cursor:pointer; text-align:center; border: 2px dashed rgba(201,168,76,0.2)">
+          <div style="font-size:2rem; color:rgba(201,168,76,0.4); margin-bottom:0.5rem">+</div>
+          <div style="color:rgba(255,255,255,0.3); font-size:0.8rem">إضافة نموذج جديد</div>
+          <button class="action-btn" style="margin-top:1rem" onclick="showToast('ميزة إضافة نموذج قيد التطوير')">إضافة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRICING -->
+    <div class="dash-section" id="dash-pricing">
+      <div class="dash-header"><div class="dash-title">إعدادات التسعير</div></div>
+      <div class="pricing-form">
+        <div style="color:var(--gold-light); font-weight:700; margin-bottom:1.5rem">⚙️ إعدادات هامش الربح</div>
+        <div class="pricing-grid">
+          <div class="form-group form-group-dark">
+            <label class="form-label">هامش ربح عيار 18 (%)</label>
+            <div class="input-with-unit"><span class="input-unit">%</span><input type="number" class="form-control" id="margin-18" value="8" min="0" max="50"></div>
+          </div>
+          <div class="form-group form-group-dark">
+            <label class="form-label">هامش ربح عيار 21 (%)</label>
+            <div class="input-with-unit"><span class="input-unit">%</span><input type="number" class="form-control" id="margin-21" value="10" min="0" max="50"></div>
+          </div>
+          <div class="form-group form-group-dark">
+            <label class="form-label">هامش ربح عيار 24 (%)</label>
+            <div class="input-with-unit"><span class="input-unit">%</span><input type="number" class="form-control" id="margin-24" value="12" min="0" max="50"></div>
+          </div>
+          <div class="form-group form-group-dark">
+            <label class="form-label">أجر المصنعية (ر.س/جرام)</label>
+            <div class="input-with-unit"><span class="input-unit">ر.س</span><input type="number" class="form-control" id="default-making" value="30" min="0" max="200"></div>
+          </div>
+          <div class="form-group form-group-dark">
+            <label class="form-label">مصنعية التصميم الخاص</label>
+            <div class="input-with-unit"><span class="input-unit">ر.س</span><input type="number" class="form-control" value="50" min="0" max="500"></div>
+          </div>
+          <div class="form-group form-group-dark">
+            <label class="form-label">نسبة الضريبة (%)</label>
+            <div class="input-with-unit"><span class="input-unit">%</span><input type="number" class="form-control" value="15" readonly></div>
+          </div>
+        </div>
+        <button class="btn-gold-submit" id="save-pricing" style="margin-top:1rem">💾 حفظ إعدادات التسعير</button>
+      </div>
+    </div>
+
+    <!-- GOLD PRICES -->
+    <div class="dash-section" id="dash-gold-prices">
+      <div class="dash-header"><div class="dash-title">أسعار الذهب الحالية</div></div>
+      <div class="dash-stats">
+        <div class="stat-card"><div class="stat-card-icon">🥇</div><div class="stat-card-val" data-karat-price="24">---</div><div class="stat-card-lbl">عيار 24 (جرام)</div></div>
+        <div class="stat-card"><div class="stat-card-icon">🥈</div><div class="stat-card-val" data-karat-price="21">---</div><div class="stat-card-lbl">عيار 21 (جرام)</div></div>
+        <div class="stat-card"><div class="stat-card-icon">🥉</div><div class="stat-card-val" data-karat-price="18">---</div><div class="stat-card-lbl">عيار 18 (جرام)</div></div>
+        <div class="stat-card"><div class="stat-card-icon">📊</div><div class="stat-card-val" data-karat-price="22">---</div><div class="stat-card-lbl">عيار 22 (جرام)</div></div>
+      </div>
+      <div class="pricing-form">
+        <div style="color:var(--gold-light); font-weight:700; margin-bottom:1rem">🔧 تعديل يدوي لأسعار الذهب</div>
+        <div class="pricing-grid">
+          <div class="form-group form-group-dark">
+            <label class="form-label">سعر عيار 24 (ر.س/جرام)</label>
+            <input type="number" class="form-control" id="manual-price-24" placeholder="285.00">
+          </div>
+          <div class="form-group form-group-dark">
+            <label class="form-label">سعر عيار 21 (ر.س/جرام)</label>
+            <input type="number" class="form-control" id="manual-price-21" placeholder="249.00">
+          </div>
+          <div class="form-group form-group-dark">
+            <label class="form-label">سعر عيار 18 (ر.س/جرام)</label>
+            <input type="number" class="form-control" id="manual-price-18" placeholder="214.00">
+          </div>
+        </div>
+        <button class="btn-gold-submit" onclick="applyManualPrices()" style="margin-top:1rem">✅ تطبيق الأسعار اليدوية</button>
+      </div>
+    </div>
+
+    <!-- PRODUCTS MANAGEMENT -->
+    <div class="dash-section" id="dash-products-mgmt">
+      <div class="dash-header"><div class="dash-title">إدارة المنتجات</div></div>
+      <div class="dash-table-card">
+        <div class="dash-table-header">
+          <div class="dash-table-title">قائمة المنتجات</div>
+          <button class="action-btn" onclick="showToast('ميزة إضافة منتج قيد التطوير')">+ إضافة منتج</button>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>المنتج</th><th>الفئة</th><th>العيار</th><th>الوزن</th><th>السعر</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>خاتم ملكي مزخرف</td><td>خواتم</td><td><span class="karat-21">21</span></td><td>4.5 ج</td><td>1,120 ر.س</td><td><span class="status-badge status-done">متاح</span></td><td><button class="action-btn">تعديل</button></td></tr>
+            <tr><td>2</td><td>سوار بارجامنت منسوج</td><td>أساور</td><td><span class="karat-18">18</span></td><td>8 ج</td><td>1,780 ر.س</td><td><span class="status-badge status-done">متاح</span></td><td><button class="action-btn">تعديل</button></td></tr>
+            <tr><td>3</td><td>طقم عروس كلاسيك</td><td>أطقم</td><td><span class="karat-21">21</span></td><td>28 ج</td><td>7,200 ر.س</td><td><span class="status-badge status-pending">محجوز</span></td><td><button class="action-btn">تعديل</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="dash-section" id="dash-settings">
+      <div class="dash-header"><div class="dash-title">إعدادات المتجر</div></div>
+      <div class="pricing-form">
+        <div style="color:var(--gold-light); font-weight:700; margin-bottom:1.5rem">🏪 معلومات المتجر</div>
+        <div class="pricing-grid">
+          <div class="form-group form-group-dark">
+            <label class="form-label">اسم المتجر</label>
+            <input type="text" class="form-control" value="مصنع الشلوي للذهب والمجوهرات">
+          </div>
+          <div class="form-group form-group-dark">
+            <label class="form-label">رقم الواتساب</label>
+            <input type="text" class="form-control" value="966500000000">
+          </div>
+          <div class="form-group form-group-dark">
+            <label class="form-label">البريد الإلكتروني</label>
+            <input type="email" class="form-control" value="info@alshalawy.com">
+          </div>
+          <div class="form-group form-group-dark">
+            <label class="form-label">مفتاح Gold API</label>
+            <input type="text" class="form-control" placeholder="goldapi-XXXXXXXXXXXX">
+          </div>
+        </div>
+        <button class="btn-gold-submit" onclick="showToast('✅ تم حفظ الإعدادات بنجاح')" style="margin-top:1rem">💾 حفظ الإعدادات</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"><span>✅</span><span class="toast-msg"></span></div>
+
+<script src="js/main.js"></script>
+<script>
+// Dashboard navigation
+document.querySelectorAll('.sidebar-link').forEach(link => {
+  link.addEventListener('click', () => {
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    link.classList.add('active');
+    const section = link.dataset.section;
+    document.querySelectorAll('.dash-section').forEach(s => s.classList.remove('active'));
+    document.getElementById(`dash-${section}`)?.classList.add('active');
+  });
+});
+
+function activateSection(name) {
+  document.querySelector(`[data-section="${name}"]`)?.click();
+}
+
+function applyManualPrices() {
+  const p24 = parseFloat(document.getElementById('manual-price-24').value);
+  const p21 = parseFloat(document.getElementById('manual-price-21').value);
+  const p18 = parseFloat(document.getElementById('manual-price-18').value);
+  if (p24 || p21 || p18) {
+    if (p24) goldPrices['24'] = p24;
+    if (p21) goldPrices['21'] = p21;
+    if (p18) goldPrices['18'] = p18;
+    updateAllPriceDisplays();
+    showToast('✅ تم تطبيق الأسعار اليدوية');
+  }
+}
+
+// Last update time
+document.getElementById('last-update').textContent = new Date().toLocaleString('ar-SA');
+</script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="تصاميم الأسماء والحروف والتصاميم الخاصة بالذهب - مصنع الشلوي للذهب والمجوهرات">
+  <title>تصاميم خاصة | مصنع الشلوي للذهب</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .font-selector { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .font-option {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(201,168,76,0.2);
+      color: rgba(255,255,255,0.7); padding: 0.4rem 0.9rem; border-radius: 8px;
+      cursor: pointer; font-size: 0.82rem; transition: all 0.3s ease;
+    }
+    .font-option.active { background: rgba(201,168,76,0.15); border-color: var(--gold-primary); color: var(--gold-light); }
+    .color-selector { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
+    .color-opt {
+      width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+      border: 2px solid transparent; transition: all 0.2s;
+    }
+    .color-opt.active { border-color: var(--white); transform: scale(1.15); }
+    .size-slider { width: 100%; accent-color: var(--gold-primary); }
+    .preview-size-label { color: var(--gold-light); font-size: 0.85rem; margin-bottom: 0.5rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+    .gallery-item {
+      background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 12px; aspect-ratio: 1/1;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Amiri', serif; cursor: pointer; transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .gallery-item:hover { border-color: var(--gold-primary); transform: scale(1.03); }
+    .gallery-item span { font-size: 2rem; color: var(--gold-light); text-shadow: 0 0 20px rgba(201,168,76,0.5); }
+    .gallery-item .g-label { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); color: rgba(255,255,255,0.7); font-size: 0.72rem; padding: 4px; text-align: center; }
+    .steps-bar { display: flex; gap: 0; margin-bottom: 2rem; overflow: hidden; border-radius: 12px; }
+    .step-item { flex: 1; padding: 0.75rem; text-align: center; background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.1); font-size: 0.8rem; color: rgba(255,255,255,0.4); transition: all 0.3s; cursor: pointer; }
+    .step-item:first-child { border-radius: 12px 0 0 12px; }
+    .step-item:last-child { border-radius: 0 12px 12px 0; }
+    .step-item.active { background: rgba(201,168,76,0.15); color: var(--gold-light); border-color: var(--gold-primary); }
+    .step-num { font-size: 1.1rem; font-weight: 700; display: block; color: var(--gold-light); }
+    .info-box { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+    .info-box p { color: rgba(255,255,255,0.6); font-size: 0.83rem; line-height: 1.6; }
+    .info-box strong { color: var(--gold-light); }
+    .live-indicator { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; color: #4ade80; }
+    .live-dot { width: 6px; height: 6px; background: #4ade80; border-radius: 50%; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">💎</div>
+      <div class="logo-text">
+        <div class="brand">مصنع الشلوي</div>
+        <div class="sub">للذهب والمجوهرات</div>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="products.html">المنتجات</a>
+      <a href="custom-design.html" class="active nav-special">✦ تصاميم خاصة</a>
+      <a href="about.html">عن المصنع</a>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="dashboard.html">لوحة التحكم</a>
+    </nav>
+    <div class="header-actions">
+      <a href="https://wa.me/966500000000" class="btn-whatsapp-header" target="_blank"><span>📱</span> واتساب</a>
+      <button class="menu-toggle" onclick="document.querySelector('.mobile-nav').classList.add('open')">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav">
+  <button class="mobile-close" onclick="document.querySelector('.mobile-nav').classList.remove('open')">✕</button>
+  <a href="index.html">🏠 الرئيسية</a>
+  <a href="products.html">💍 المنتجات</a>
+  <a href="custom-design.html">✦ تصاميم خاصة</a>
+  <a href="about.html">ℹ️ عن المصنع</a>
+  <a href="contact.html">📞 تواصل معنا</a>
+  <a href="dashboard.html">⚙️ لوحة التحكم</a>
+</div>
+
+<!-- GOLD TICKER -->
+<div class="gold-ticker-bar" style="margin-top:72px">
+  <div class="ticker-inner">
+    <span class="ticker-sep">◆</span>
+    <div class="ticker-item"><span class="ticker-karat">عيار 24</span><span class="ticker-price-val" data-karat-price="24">---</span></div>
+    <span class="ticker-sep">|</span>
+    <div class="ticker-item"><span class="ticker-karat">عيار 21</span><span class="ticker-price-val" data-karat-price="21">---</span></div>
+    <span class="ticker-sep">|</span>
+    <div class="ticker-item"><span class="ticker-karat">عيار 18</span><span class="ticker-price-val" data-karat-price="18">---</span></div>
+    <span class="ticker-sep">|</span>
+    <div class="ticker-item"><span class="ticker-karat">عيار 22</span><span class="ticker-price-val" data-karat-price="22">---</span></div>
+    <span class="ticker-sep">◆</span>
+    <div class="ticker-item"><span class="ticker-karat">عيار 24</span><span class="ticker-price-val" data-karat-price="24">---</span></div>
+    <span class="ticker-sep">|</span>
+    <div class="ticker-item"><span class="ticker-karat">عيار 21</span><span class="ticker-price-val" data-karat-price="21">---</span></div>
+    <span class="ticker-sep">|</span>
+    <div class="ticker-item"><span class="ticker-karat">عيار 18</span><span class="ticker-price-val" data-karat-price="18">---</span></div>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="hero-badge" style="margin-bottom:1rem">✦ قسم التصاميم الخاصة</div>
+  <h1 class="page-hero-title">تصاميم <span>الأسماء والحروف</span><br>والتصاميم الخاصة</h1>
+  <p class="page-hero-sub">اختر نوع تصميمك، وشاهد معاينة فورية مع حساب السعر تلقائياً</p>
+  <div style="margin-top:1rem">
+    <span class="live-indicator"><span class="live-dot"></span> أسعار الذهب مُحدَّثة مباشرة</span>
+  </div>
+</div>
+
+<!-- CUSTOM DESIGN SECTION -->
+<section class="custom-design-section">
+  <div class="container" style="position:relative; z-index:2">
+
+    <!-- Tabs -->
+    <div class="custom-tabs">
+      <button class="custom-tab active" data-tab="names">✍️ أسماء ذهبية</button>
+      <button class="custom-tab" data-tab="letters">🔤 حروف وبحروف</button>
+      <button class="custom-tab" data-tab="custom">🎨 تصميم خاص</button>
+      <button class="custom-tab" data-tab="quote">💬 عبارات وجمل</button>
+    </div>
+
+    <!-- TAB 1: Names -->
+    <div class="custom-designer active" id="designer-names">
+      <div class="steps-bar">
+        <div class="step-item active"><span class="step-num">1</span>اكتب الاسم</div>
+        <div class="step-item"><span class="step-num">2</span>اختر الشكل</div>
+        <div class="step-item"><span class="step-num">3</span>حدد العيار</div>
+        <div class="step-item"><span class="step-num">4</span>راجع السعر</div>
+      </div>
+      <div class="designer-grid">
+        <div>
+          <div class="form-group">
+            <label class="form-label">الاسم المراد تصميمه</label>
+            <input type="text" class="form-control" id="input-name" placeholder="اكتب الاسم هنا..." maxlength="20">
+            <small style="color:var(--gray-mid); font-size:0.75rem; margin-top:4px; display:block">حد أقصى 20 حرفاً | عربي أو إنجليزي</small>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">نوع الخط</label>
+            <div class="font-selector">
+              <button class="font-option active" data-font="'Amiri', serif">أميري</button>
+              <button class="font-option" data-font="'Tajawal', sans-serif">تجوال</button>
+              <button class="font-option" data-font="'Georgia', serif">كلاسيك</button>
+              <button class="font-option" data-font="cursive">خط يد</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">لون الذهب</label>
+            <div class="color-selector">
+              <div class="color-opt active" data-color="#E8C96A" style="background:#E8C96A" title="ذهب أصفر" onclick="setPreviewColor(this,'#E8C96A')"></div>
+              <div class="color-opt" data-color="#E5E4E2" style="background:#E5E4E2" title="ذهب أبيض" onclick="setPreviewColor(this,'#E5E4E2')"></div>
+              <div class="color-opt" data-color="#B76E79" style="background:#B76E79" title="ذهب وردي" onclick="setPreviewColor(this,'#B76E79')"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">شكل القطعة</label>
+            <select class="form-control" id="select-type">
+              <option value="pendant">دلاية (بندان)</option>
+              <option value="ring">خاتم</option>
+              <option value="bracelet">سوار</option>
+              <option value="earring">حلق</option>
+              <option value="brooch">بروش</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">العيار</label>
+            <select class="form-control" id="select-karat">
+              <option value="21">عيار 21</option>
+              <option value="18">عيار 18</option>
+              <option value="24">عيار 24</option>
+              <option value="22">عيار 22</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">الوزن التقديري (جرام)</label>
+            <input type="number" class="form-control" id="input-weight" placeholder="مثال: 3.5" min="1" max="50" step="0.5">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">ملاحظات إضافية</label>
+            <textarea class="form-control" id="input-notes" rows="2" placeholder="أي تفاصيل خاصة أو طلبات محددة..."></textarea>
+          </div>
+        </div>
+
+        <div>
+          <!-- Live Preview -->
+          <div class="name-preview-container" style="margin-bottom:1.5rem">
+            <div class="name-preview-bg"></div>
+            <div id="name-preview-text" class="name-preview-text" style="display:none"></div>
+            <div id="name-preview-placeholder" class="name-preview-placeholder">✍️ اكتب الاسم لمعاينته فورياً</div>
+          </div>
+
+          <!-- Sample Gallery -->
+          <div style="margin-bottom:1rem">
+            <label class="form-label" style="color:rgba(255,255,255,0.5)">أمثلة على أسماء منجزة</label>
+            <div class="gallery-grid">
+              <div class="gallery-item" onclick="document.getElementById('input-name').value='نور';document.getElementById('input-name').dispatchEvent(new Event('input'))"><span>نور</span><div class="g-label">عيار 21</div></div>
+              <div class="gallery-item" onclick="document.getElementById('input-name').value='محمد';document.getElementById('input-name').dispatchEvent(new Event('input'))"><span>محمد</span><div class="g-label">عيار 21</div></div>
+              <div class="gallery-item" onclick="document.getElementById('input-name').value='Sara';document.getElementById('input-name').dispatchEvent(new Event('input'))"><span style="font-family:'Georgia',serif;font-size:1.8rem">Sara</span><div class="g-label">عيار 18</div></div>
+              <div class="gallery-item" onclick="document.getElementById('input-name').value='ريم';document.getElementById('input-name').dispatchEvent(new Event('input'))"><span>ريم</span><div class="g-label">وردي</div></div>
+              <div class="gallery-item" onclick="document.getElementById('input-name').value='Lina';document.getElementById('input-name').dispatchEvent(new Event('input'))"><span style="font-family:cursive;font-size:2rem">Lina</span><div class="g-label">أبيض</div></div>
+              <div class="gallery-item" onclick="document.getElementById('input-name').value='سلمى';document.getElementById('input-name').dispatchEvent(new Event('input'))"><span>سلمى</span><div class="g-label">عيار 24</div></div>
+            </div>
+          </div>
+
+          <!-- Price Calculator -->
+          <div class="price-calculator">
+            <div class="calc-title">💰 حساب السعر التقديري <span class="live-indicator" style="font-size:0.72rem"><span class="live-dot"></span>مباشر</span></div>
+            <div class="calc-row"><span class="calc-label">سعر الجرام (العيار المحدد)</span><span class="calc-value" id="calc-per-gram">---</span></div>
+            <div class="calc-row"><span class="calc-label">تكلفة الذهب</span><span class="calc-value" id="calc-gold-cost">---</span></div>
+            <div class="calc-row"><span class="calc-label">أجر المصنعية</span><span class="calc-value" id="calc-making">---</span></div>
+            <div class="calc-row"><span class="calc-label">هامش الربح</span><span class="calc-value" id="calc-profit">---</span></div>
+            <div class="calc-row"><span class="calc-label">ضريبة القيمة المضافة (15%)</span><span class="calc-value" id="calc-vat">---</span></div>
+            <div class="calc-row calc-total"><span class="calc-label">الإجمالي التقديري</span><span class="calc-value" id="calc-total">---</span></div>
+          </div>
+
+          <div class="custom-submit-area">
+            <button class="btn-gold-submit" onclick="buildWhatsAppMessage()">📋 إرسال الطلب</button>
+            <a href="#" class="btn-whatsapp" onclick="buildWhatsAppMessage();return false">📱 واتساب مباشر</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Letters -->
+    <div class="custom-designer" id="designer-letters">
+      <div class="info-box">
+        <p>🔤 <strong>الحروف والبحروف:</strong> اختر الحروف التي تريدها مُنفردةً أو مُدمجةً في تصميم أنيق. مثالية كهدية للأحبة.</p>
+      </div>
+      <div class="designer-grid">
+        <div>
+          <div class="form-group">
+            <label class="form-label">الحروف (1-3 حروف)</label>
+            <input type="text" class="form-control" id="input-name" placeholder="مثال: م أو MS" maxlength="3">
+          </div>
+          <div class="form-group">
+            <label class="form-label">شكل التصميم</label>
+            <select class="form-control">
+              <option>حرف منفرد</option>
+              <option>حرفان مُدمجان</option>
+              <option>ثلاثة حروف</option>
+              <option>مُحاط بإطار</option>
+              <option>مُزخرف</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">العيار</label>
+            <select class="form-control" id="select-karat">
+              <option value="21">عيار 21</option>
+              <option value="18">عيار 18</option>
+              <option value="24">عيار 24</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">الوزن التقديري (جرام)</label>
+            <input type="number" class="form-control" id="input-weight" placeholder="2 - 8 جرام" min="1" max="20" step="0.5">
+          </div>
+          <div class="form-group">
+            <label class="form-label">ملاحظات</label>
+            <textarea class="form-control" id="input-notes" rows="2" placeholder="مواصفات خاصة..."></textarea>
+          </div>
+        </div>
+        <div>
+          <div class="name-preview-container" style="margin-bottom:1.5rem">
+            <div class="name-preview-bg"></div>
+            <div id="name-preview-text" class="name-preview-text" style="display:none; font-size:3rem"></div>
+            <div id="name-preview-placeholder" class="name-preview-placeholder">🔤 اكتب الحروف للمعاينة</div>
+          </div>
+          <div class="price-calculator">
+            <div class="calc-title">💰 حساب السعر التقديري</div>
+            <div class="calc-row"><span class="calc-label">سعر الجرام</span><span class="calc-value" id="calc-per-gram">---</span></div>
+            <div class="calc-row"><span class="calc-label">تكلفة الذهب</span><span class="calc-value" id="calc-gold-cost">---</span></div>
+            <div class="calc-row"><span class="calc-label">مصنعية</span><span class="calc-value" id="calc-making">---</span></div>
+            <div class="calc-row"><span class="calc-label">ضريبة 15%</span><span class="calc-value" id="calc-vat">---</span></div>
+            <div class="calc-row calc-total"><span class="calc-label">الإجمالي</span><span class="calc-value" id="calc-total">---</span></div>
+          </div>
+          <div class="custom-submit-area">
+            <button class="btn-gold-submit" onclick="buildWhatsAppMessage()">📋 إرسال الطلب</button>
+            <a href="#" class="btn-whatsapp" onclick="buildWhatsAppMessage();return false">📱 واتساب</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Custom Design -->
+    <div class="custom-designer" id="designer-custom">
+      <div class="info-box">
+        <p>🎨 <strong>تصميم خاص:</strong> ارفع صورة أو رسم تصميمك وسنقوم بتحويله إلى قطعة ذهبية فريدة. يمكن تصميم أي شكل أو رمز أو شعار.</p>
+      </div>
+      <div class="designer-grid">
+        <div>
+          <div class="form-group">
+            <label class="form-label">ارفع صورة التصميم</label>
+            <div class="upload-zone">
+              <input type="file" class="upload-input" accept="image/*" style="display:none">
+              <div class="upload-icon">📎</div>
+              <div class="upload-text">اضغط لرفع الصورة أو اسحبها هنا</div>
+              <div class="upload-hint">PNG, JPG, PDF · حجم أقصى 10MB</div>
+              <div class="upload-preview"><img src="" alt="معاينة التصميم"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">وصف التصميم</label>
+            <textarea class="form-control" rows="3" placeholder="صِف تصميمك بالتفصيل: الأبعاد، التفاصيل المطلوبة، الاستخدام..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">العيار المطلوب</label>
+            <select class="form-control" id="select-karat">
+              <option value="21">عيار 21 (الأكثر طلباً)</option>
+              <option value="18">عيار 18</option>
+              <option value="24">عيار 24 خالص</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">الوزن التقديري (جرام)</label>
+            <input type="number" class="form-control" id="input-weight" placeholder="يُحسب بعد المراجعة" min="1">
+          </div>
+        </div>
+        <div>
+          <div class="info-box" style="margin-bottom:1.5rem">
+            <p>📋 <strong>خطوات التصميم الخاص:</strong><br>
+            1. ارفع صورة التصميم<br>
+            2. أرسل الطلب عبر واتساب<br>
+            3. يتواصل معك فريقنا لتأكيد التفاصيل<br>
+            4. نُرسل لك السعر النهائي للموافقة<br>
+            5. نبدأ التصنيع بعد الموافقة</p>
+          </div>
+          <div class="price-calculator">
+            <div class="calc-title">💰 تسعير تقديري</div>
+            <div class="calc-row"><span class="calc-label">سعر الجرام</span><span class="calc-value" id="calc-per-gram">---</span></div>
+            <div class="calc-row"><span class="calc-label">تكلفة الذهب</span><span class="calc-value" id="calc-gold-cost">---</span></div>
+            <div class="calc-row"><span class="calc-label">مصنعية التصميم الخاص</span><span class="calc-value" id="calc-making">---</span></div>
+            <div class="calc-row"><span class="calc-label">ضريبة 15%</span><span class="calc-value" id="calc-vat">---</span></div>
+            <div class="calc-row calc-total"><span class="calc-label">التقدير المبدئي</span><span class="calc-value" id="calc-total">---</span></div>
+          </div>
+          <div class="custom-submit-area">
+            <button class="btn-gold-submit" onclick="buildWhatsAppMessage()">📋 إرسال التصميم</button>
+            <a href="#" class="btn-whatsapp" onclick="buildWhatsAppMessage();return false">📱 واتساب</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Quote/Phrase -->
+    <div class="custom-designer" id="designer-quote">
+      <div class="designer-grid">
+        <div>
+          <div class="form-group">
+            <label class="form-label">العبارة أو الجملة</label>
+            <textarea class="form-control" id="input-name" rows="2" placeholder="مثال: بحبك يا ماما | I Love You" maxlength="40"></textarea>
+            <small style="color:var(--gray-mid); font-size:0.75rem; margin-top:4px; display:block">حد أقصى 40 حرفاً</small>
+          </div>
+          <div class="form-group">
+            <label class="form-label">شكل القطعة</label>
+            <select class="form-control">
+              <option>دلاية مستطيلة</option>
+              <option>سوار منقوش</option>
+              <option>لوحة معلّقة</option>
+              <option>خاتم منقوش</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">العيار</label>
+            <select class="form-control" id="select-karat">
+              <option value="21">عيار 21</option>
+              <option value="18">عيار 18</option>
+              <option value="24">عيار 24</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">الوزن التقديري (جرام)</label>
+            <input type="number" class="form-control" id="input-weight" placeholder="3 - 10 جرام" min="1" max="30" step="0.5">
+          </div>
+        </div>
+        <div>
+          <div class="name-preview-container" style="margin-bottom:1.5rem; min-height:120px">
+            <div class="name-preview-bg"></div>
+            <div id="name-preview-text" class="name-preview-text" style="display:none; font-size:1.4rem"></div>
+            <div id="name-preview-placeholder" class="name-preview-placeholder">💬 اكتب العبارة للمعاينة</div>
+          </div>
+          <div class="price-calculator">
+            <div class="calc-title">💰 حساب السعر</div>
+            <div class="calc-row"><span class="calc-label">سعر الجرام</span><span class="calc-value" id="calc-per-gram">---</span></div>
+            <div class="calc-row"><span class="calc-label">تكلفة الذهب</span><span class="calc-value" id="calc-gold-cost">---</span></div>
+            <div class="calc-row"><span class="calc-label">مصنعية</span><span class="calc-value" id="calc-making">---</span></div>
+            <div class="calc-row"><span class="calc-label">ضريبة 15%</span><span class="calc-value" id="calc-vat">---</span></div>
+            <div class="calc-row calc-total"><span class="calc-label">الإجمالي</span><span class="calc-value" id="calc-total">---</span></div>
+          </div>
+          <div class="custom-submit-area">
+            <button class="btn-gold-submit" onclick="buildWhatsAppMessage()">📋 إرسال الطلب</button>
+            <a href="#" class="btn-whatsapp" onclick="buildWhatsAppMessage();return false">📱 واتساب</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY CUSTOM -->
+<section class="section section-gold">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">⬥ لماذا التصاميم الخاصة</div>
+      <h2 class="section-title">هدية لا تُنسى</h2>
+      <div class="divider-gold"></div>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">✍️</div><div class="feature-title">تصميم فريد لك</div><div class="feature-desc">كل قطعة تُنجز خصيصاً بمواصفاتك لا يوجد لها مثيل آخر</div></div>
+      <div class="feature-card"><div class="feature-icon">💰</div><div class="feature-title">سعر شفاف</div><div class="feature-desc">تعرف السعر قبل الطلب بناءً على سعر الذهب الفعلي اليوم</div></div>
+      <div class="feature-card"><div class="feature-icon">⏱️</div><div class="feature-title">إنجاز سريع</div><div class="feature-desc">5-7 أيام عمل للتصاميم العادية · خدمة عاجلة متاحة</div></div>
+      <div class="feature-card"><div class="feature-icon">📦</div><div class="feature-title">تغليف فاخر</div><div class="feature-desc">توصيل آمن مع تغليف هدايا مميز وشهادة أصالة الذهب</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <a href="index.html" class="logo" style="margin-bottom:1rem; display:inline-flex">
+        <div class="logo-icon">💎</div>
+        <div class="logo-text"><div class="brand">مصنع الشلوي</div><div class="sub">للذهب والمجوهرات</div></div>
+      </a>
+      <p class="footer-desc">أكثر من 30 عاماً من الخبرة في صناعة الذهب والمجوهرات الفاخرة.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul class="footer-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="products.html">المنتجات</a></li>
+        <li><a href="custom-design.html">تصاميم خاصة</a></li>
+        <li><a href="about.html">عن المصنع</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>التصاميم الخاصة</h4>
+      <ul class="footer-links">
+        <li><a href="custom-design.html#names">أسماء ذهبية</a></li>
+        <li><a href="custom-design.html#letters">حروف وبحروف</a></li>
+        <li><a href="custom-design.html#custom">تصميم خاص</a></li>
+        <li><a href="custom-design.html#quote">عبارات وجمل</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <div class="footer-contact-item"><span class="footer-contact-icon">📱</span><span class="footer-contact-text">0500000000</span></div>
+      <div class="footer-contact-item"><span class="footer-contact-icon">📧</span><span class="footer-contact-text">info@alshalawy.com</span></div>
+      <div class="footer-contact-item"><span class="footer-contact-icon">📍</span><span class="footer-contact-text">المملكة العربية السعودية</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 مصنع الشلوي للذهب والمجوهرات · جميع الحقوق محفوظة</div>
+    <div class="footer-gold-price" id="footer-gold-price">عيار 21: جاري التحديث...</div>
+  </div>
+</footer>
+
+<div class="floating-whatsapp">
+  <a href="https://wa.me/966500000000?text=مرحباً، أريد طلب تصميم خاص" class="floating-wa-btn" target="_blank">
+    <span class="floating-wa-icon">📱</span> اطلب تصميمك الآن
+  </a>
+</div>
+
+<div class="toast" id="toast"><span>✅</span><span class="toast-msg"></span></div>
+
+<script src="js/main.js"></script>
+<script>
+function setPreviewColor(el, color) {
+  document.querySelectorAll('.color-opt').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const preview = document.getElementById('name-preview-text');
+  if (preview) preview.style.color = color;
+}
+</script>
+</body>
+</html>
